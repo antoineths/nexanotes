@@ -22,10 +22,13 @@ jobs:
 
 sast:
   runs-on: ubuntu-latest
+
   container:
     image: semgrep/semgrep
+
   permissions:
     security-events: write
+    
   steps:
     - uses: actions/checkout@v4
     - name: Run Semgrep
