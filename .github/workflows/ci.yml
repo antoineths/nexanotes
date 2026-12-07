@@ -1,4 +1,5 @@
 name: CI
+
 on:
   push:
     branches: [main]
@@ -10,38 +11,45 @@ permissions:
 jobs:
   build-test:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
+
       - run: pip install -r requirements-dev.txt
-      - run: pytest -q --junitxml=report.xml
+
+      - run: pytest -q
+
       - run: docker build -t nexanotes:${{ github.sha }} .
 
-sast:
-  runs-on: ubuntu-latest
+  sast:
+    runs-on: ubuntu-latest
 
-  container:
-    image: semgrep/semgrep
+    container:
+      image: semgrep/semgrep
 
-  permissions:
-    security-events: write
-    
-  steps:
-    - uses: actions/checkout@v4
-    - name: Run Semgrep
-      run: |
-        semgrep scan \
-          --config p/python \
-          --config rules/ \
-          --severity ERROR \
-          --error \
-          --sarif \
-          --output semgrep.sarif
-    - name: Upload SARIF
-      if: always()
-      uses: github/codeql-action/upload-sarif@v3
-      with:
-        sarif_file: semgrep.sarif
+    permissions:
+      security-events: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Semgrep
+        run: |
+          semgrep scan \
+            --config p/python \
+            --config rules/ \
+            --severity ERROR \
+            --error \
+            --sarif \
+            --output semgrep.sarif
+
+      - name: Upload SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: semgrep.sarif
