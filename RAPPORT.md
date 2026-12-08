@@ -38,18 +38,18 @@ Fingerprint détecté :
 ```
 ### Réponse aux question
 
-- Le dossier `rules/` contient deux règles maisons. Lisez-les : que cherche chacune ? 
+#### - Le dossier `rules/` contient deux règles maisons. Lisez-les : que cherche chacune ? 
 
 #### Règle sqli.yml
 
-&emsp;Cette règle détecte les requêtes SQL construites par concaténation ou interpolation de variables utilisateur. Cette pratique peut permettre une injection SQL.
+Cette règle détecte les requêtes SQL construites par concaténation ou interpolation de variables utilisateur. Cette pratique peut permettre une injection SQL.
 
 #### Règle yaml-load.yml
 
 Cette règle détecte l'utilisation non sécurisée de `yaml.load()`. La correction consiste à utiliser `yaml.safe_load()`.
 
 
-- Pourquoi `fetch-depth: 0`? Pourquoi `--redact` ?
+#### - Pourquoi `fetch-depth: 0`? Pourquoi `--redact` ?
 
 #### fetch-depth: 0 ?
 
