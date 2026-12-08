@@ -17,7 +17,7 @@ Dépôt GitHub : https://github.com/antoineths/nexanotes
 - Justification : Clé API codée en dur détectée dans le dépôt. La valeur est désormais lue depuis une variable d'environnement.
 
 ## Jour 2 · Dépendances, image et IaC
-- Nombre de CVE HIGH/CRITICAL avant / après (trivy fs, trivy image) :
+- Nombre de CVE HIGH/CRITICAL avant / après (trivy fs, trivy image) :Trivy fs : 5 HIGH/0 CRITICAL. Trivy image : Python 11 HIGH/0 CRITICAL; Debian 126 HIGH/ 2 CRITICAL
 - Exceptions déclarées (.trivyignore) et justification :
 - Contrôles Checkov en échec avant / après, suppressions justifiées :
 
