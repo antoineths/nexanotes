@@ -51,11 +51,11 @@ Cette règle détecte l'utilisation non sécurisée de `yaml.load()`. La correct
 
 #### - Pourquoi `fetch-depth: 0`? Pourquoi `--redact` ?
 
-#### fetch-depth: 0 ?
+#### `fetch-depth: 0` ?
 
 Cette option permet à Gitleaks d'analyser l'intégralité de l'historique Git.
 
-#### --redact ?
+#### `--redact` ?
 
 Cette option masque les secrets détectés dans les logs GitHub Actions afin d'éviter leur divulgation.
 
@@ -77,8 +77,10 @@ Après :
 |IMAGE|0|0|0|0|
 |Python|0|0|0|0|
 
-Trivy fs : 5 HIGH/0 CRITICAL. Trivy image : Python 11 HIGH/0 CRITICAL; Debian 126 HIGH/ 2 CRITICAL
 - Exceptions déclarées (.trivyignore) et justification :
+
+#### `.trivyignore`
+
 - Contrôles Checkov en échec avant / après, suppressions justifiées :
 
 ## Jour 3 · DAST, SBOM et pipeline complet
