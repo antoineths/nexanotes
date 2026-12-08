@@ -51,6 +51,14 @@ Cette règle détecte l'utilisation non sécurisée de `yaml.load()`. La correct
 
 - Pourquoi `fetch-depth: 0`? Pourquoi `--redact` ?
 
+#### Pourquoi fetch-depth: 0 ?
+
+Cette option permet à Gitleaks d'analyser l'intégralité de l'historique Git.
+
+#### Pourquoi --redact ?
+
+Cette option masque les secrets détectés dans les logs GitHub Actions afin d'éviter leur divulgation.
+
 ## Jour 2 · Dépendances, image et IaC
 - Nombre de CVE HIGH/CRITICAL avant / après (trivy fs, trivy image) :Trivy fs : 5 HIGH/0 CRITICAL. Trivy image : Python 11 HIGH/0 CRITICAL; Debian 126 HIGH/ 2 CRITICAL
 - Exceptions déclarées (.trivyignore) et justification :
