@@ -39,7 +39,7 @@ Fingerprint détecté :
 ```
 ### Réponse aux question
 
-- Le dossier rules/ contient deux règles maisons. Lisez-les : que cherche chacune ? 
+- Le dossier `rules/` contient deux règles maisons. Lisez-les : que cherche chacune ? 
 
 #### Règle sqli.yml
 
@@ -48,6 +48,8 @@ Cette règle détecte les requêtes SQL construites par concaténation ou interp
 #### Règle yaml-load.yml
 
 Cette règle détecte l'utilisation non sécurisée de `yaml.load()`. La correction consiste à utiliser `yaml.safe_load()`.
+
+- Pourquoi `fetch-depth: 0`? Pourquoi `--redact` ?
 
 ## Jour 2 · Dépendances, image et IaC
 - Nombre de CVE HIGH/CRITICAL avant / après (trivy fs, trivy image) :Trivy fs : 5 HIGH/0 CRITICAL. Trivy image : Python 11 HIGH/0 CRITICAL; Debian 126 HIGH/ 2 CRITICAL
