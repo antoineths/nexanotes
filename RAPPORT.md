@@ -1,6 +1,8 @@
 # RAPPORT DevSecOps · NexaNotes
 REMETTRE LE RULESET
+
 Nom(s) : THOMAS Antoine
+
 Dépôt GitHub : https://github.com/antoineths/nexanotes
 
 ## Jour 1 · Pipeline CI, SAST et secrets
