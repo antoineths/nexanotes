@@ -8,7 +8,7 @@ Dépôt GitHub : https://github.com/antoineths/nexanotes
 ## Jour 1 · Pipeline CI, SAST et secrets
 - Lien de la première exécution verte : https://github.com/antoineths/nexanotes/actions/runs/47848626412
 - Temps d'exécution du job : 38 sec 
-- Capture de la protection de branche : ![Protection de la branche 1](nexanotes/Image/Protection de la branche 1.png)
+- Capture de la protection de branche : ![Protection de la branche 1](nexanotes/Image/Protection_de_la_branche_1.png)
 - Findings Semgrep (règle, fichier:ligne, décision, justification) :
 
 | Règle | Fichier | Décision | Justification |
