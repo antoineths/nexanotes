@@ -60,7 +60,14 @@ Cette option permet à Gitleaks d'analyser l'intégralité de l'historique Git.
 Cette option masque les secrets détectés dans les logs GitHub Actions afin d'éviter leur divulgation.
 
 ## Jour 2 · Dépendances, image et IaC
-- Nombre de CVE HIGH/CRITICAL avant / après (trivy fs, trivy image) :Trivy fs : 5 HIGH/0 CRITICAL. Trivy image : Python 11 HIGH/0 CRITICAL; Debian 126 HIGH/ 2 CRITICAL
+- Nombre de CVE HIGH/CRITICAL avant / après (trivy fs, trivy image) :
+
+| Trivy | CRITICAL | HIGH | MEDIUM | LOW |
+|--------|----------|------|--------|-----|
+|FS|0|5|0|0|
+IMAGE|2|126|0|0|
+
+Trivy fs : 5 HIGH/0 CRITICAL. Trivy image : Python 11 HIGH/0 CRITICAL; Debian 126 HIGH/ 2 CRITICAL
 - Exceptions déclarées (.trivyignore) et justification :
 - Contrôles Checkov en échec avant / après, suppressions justifiées :
 
