@@ -61,11 +61,21 @@ Cette option masque les secrets détectés dans les logs GitHub Actions afin d'�
 
 ## Jour 2 · Dépendances, image et IaC
 - Nombre de CVE HIGH/CRITICAL avant / après (trivy fs, trivy image) :
+Avant :
 
 | Trivy | CRITICAL | HIGH | MEDIUM | LOW |
 |--------|----------|------|--------|-----|
 |FS|0|5|0|0|
-IMAGE|2|126|0|0|
+|IMAGE|2|126|0|0|
+|Python|0|11|0|0|
+
+Après :
+
+| Trivy | CRITICAL | HIGH | MEDIUM | LOW |
+|--------|----------|------|--------|-----|
+|FS|0|0|0|0|
+|IMAGE|0|0|0|0|
+|Python|0|0|0|0|
 
 Trivy fs : 5 HIGH/0 CRITICAL. Trivy image : Python 11 HIGH/0 CRITICAL; Debian 126 HIGH/ 2 CRITICAL
 - Exceptions déclarées (.trivyignore) et justification :
