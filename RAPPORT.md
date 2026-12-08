@@ -4,7 +4,6 @@
 Nom(s) : THOMAS Antoine
 =======
 Nom(s) :THOMAS Antoine
->>>>>>> d6c88a4 (docs: update report1)
 Dépôt GitHub : https://github.com/antoineths/nexanotes
 
 ## Jour 1 · Pipeline CI, SAST et secrets
@@ -31,7 +30,6 @@ Dépôt GitHub : https://github.com/antoineths/nexanotes
 - Ligne : 8
 - Décision : Corriger
 - Justification : Clé API codée en dur détectée dans le dépôt. La valeur est désormais lue depuis une variable d'environnement.
->>>>>>> d6c88a4 (docs: update report1)
 
 | Règle | Fichier | Ligne | Décision | Justification |
 |--------|----------|--------|----------|---------------|
