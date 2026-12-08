@@ -14,16 +14,13 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
 
       - run: pip install -r requirements-dev.txt
-
-      - run: pytest -q
-
+      - run: python -mpytest -q
       - run: docker build -t nexanotes:${{ github.sha }} .
 
   sast:
@@ -53,3 +50,17 @@ jobs:
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: semgrep.sarif
+
+  secrets:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" \
+            ghcr.io/gitleaks/gitleaks:v8.28.0 \
+            git /repo --redact -v
