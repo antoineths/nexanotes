@@ -13,13 +13,13 @@ provider "aws" {
 }
 
 # Bucket des exports de notes
-resource "aws_s3_bucket" "exports" {
-  bucket = "nexanotes-exports-demo"
-}
-
-resource "aws_s3_bucket_acl" "exports" {
+resource "aws_s3_bucket_public_access_block" "exports" {
   bucket = aws_s3_bucket.exports.id
-  acl    = "public-read"
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
 }
 
 # Groupe de sécurité de la machine d'administration
@@ -32,13 +32,13 @@ resource "aws_security_group" "admin" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = ["10.0.0.0/24"]
   }
 
   egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["10.0.0.0/24"]
   }
 }

@@ -31,3 +31,11 @@ def test_import_yaml(client):
     assert r.status_code == 201
     assert r.get_json() == {"imported": 2}
     assert len(client.get("/notes").get_json()) == 2
+
+def test_search_sql_injection(client):
+    res = client.get(
+        "/notes/search?q=x' OR '1'='1"
+    )
+    assert res.status_code == 200
+    notes = res.get_json()
+    assert len(notes) == 0
