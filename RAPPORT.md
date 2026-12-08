@@ -1,11 +1,12 @@
 # RAPPORT DevSecOps · NexaNotes
 
-Nom(s) :
-Dépôt GitHub :
+Nom(s) : THOMAS Antoine
+Dépôt GitHub : https://github.com/antoineths/nexanotes
 
 ## Jour 1 · Pipeline CI, SAST et secrets
-- Lien de la première exécution verte :
-- Capture de la protection de branche :
+- Lien de la première exécution verte : https://github.com/antoineths/nexanotes/actions/runs/47848626412
+- Temps d'exécution du job : 38 sec 
+- Capture de la protection de branche : Image (Protection de la branche 1, Protection de la branche 2 et Protection de la branche 3)
 - Findings Semgrep (règle, fichier:ligne, décision, justification) :
 - Findings Gitleaks (règle, fichier, décision, justification) :
 
