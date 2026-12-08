@@ -13,9 +13,9 @@ Dépôt GitHub : https://github.com/antoineths/nexanotes
 Ici on va pouvoir retrouvé 3 captures d'écran. Elles permettent de détaillé la mise en place la Ruleset.
 
 <p align="center">
-  <img src="Image/Protection_de_la_branche_1.png" width="600"><br><br>
-  <img src="Image/Protection_de_la_branche_2.png" width="600"><br><br>
-  <img src="Image/Protection_de_la_branche_3.png" width="600">
+  <img src="Image/Protection_de_la_branche_1.png" width="800"><br><br>
+  <img src="Image/Protection_de_la_branche_2.png" width="800"><br><br>
+  <img src="Image/Protection_de_la_branche_3.png" width="800">
 </p>
 
 - Findings Semgrep (règle, fichier:ligne, décision, justification) :
