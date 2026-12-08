@@ -49,13 +49,14 @@ Cette règle détecte les requêtes SQL construites par concaténation ou interp
 
 Cette règle détecte l'utilisation non sécurisée de `yaml.load()`. La correction consiste à utiliser `yaml.safe_load()`.
 
+
 - Pourquoi `fetch-depth: 0`? Pourquoi `--redact` ?
 
-#### Pourquoi fetch-depth: 0 ?
+#### fetch-depth: 0 ?
 
 Cette option permet à Gitleaks d'analyser l'intégralité de l'historique Git.
 
-#### Pourquoi --redact ?
+#### --redact ?
 
 Cette option masque les secrets détectés dans les logs GitHub Actions afin d'éviter leur divulgation.
 
