@@ -12,12 +12,11 @@ Dépôt GitHub : https://github.com/antoineths/nexanotes
 
 Ici on va pouvoir retrouvé 3 captures d'écran. Elles permettent de détaillé la mise en place la Ruleset.
 
-![Protection de la branche 1](Image/Protection_de_la_branche_1.png)
-
-![Protection de la branche 2](Image/Protection_de_la_branche_2.png)
-
-![Protection de la branche 3](Image/Protection_de_la_branche_3.png)
-
+<p align="center">
+  <img src="Image/Protection_de_la_branche_1.png" width="600"><br><br>
+  <img src="Image/Protection_de_la_branche_2.png" width="600"><br><br>
+  <img src="Image/Protection_de_la_branche_3.png" width="600">
+</p>
 
 - Findings Semgrep (règle, fichier:ligne, décision, justification) :
 
