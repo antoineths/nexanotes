@@ -7,8 +7,7 @@ Dépôt GitHub : https://github.com/antoineths/nexanotes
 - Lien de la première exécution verte : https://github.com/antoineths/nexanotes/actions/runs/47848626412
 - Temps d'exécution du job : 38 sec 
 - Capture de la protection de branche : Image (Protection de la branche 1, Protection de la branche 2 et Protection de la branche 3)
-- Findings Semgrep (règle, fichier:ligne, décision, justification) : | sqli-string-concat | Corriger | Détecte les requêtes SQL construites par concaténation de chaînes pouvant conduire à une injection SQL. |
-                                                                     | unsafe-yaml-load | Corriger | Détecte les utilisations dangereuses de yaml.load() et recommande yaml.safe_load(). |
+- Findings Semgrep (règle, fichier:ligne, décision, justification) :
 
 | Règle | Fichier | Décision | Justification |
 |--------|----------|----------|---------------|
@@ -27,7 +26,8 @@ Dépôt GitHub : https://github.com/antoineths/nexanotes
 
 ## Jour 2 · Dépendances, image et IaC
 - Nombre de CVE HIGH/CRITICAL avant / après (trivy fs, trivy image) :Trivy fs : 5 HIGH/0 CRITICAL. Trivy image : Python 11 HIGH/0 CRITICAL; Debian 126 HIGH/ 2 CRITICAL
-- Exceptions déclarées (.trivyignore) et justification :
+- Exceptions déclarées (.trivyignore) et justification :  | sqli-string-concat | Corriger | Détecte les requêtes SQL construites par concaténation de chaînes pouvant conduire à une injection SQL. |
+                                                                     | unsafe-yaml-load | Corriger | Détecte les utilisations dangereuses de yaml.load() et recommande yaml.safe_load(). |
 - Contrôles Checkov en échec avant / après, suppressions justifiées :
 
 ## Jour 3 · DAST, SBOM et pipeline complet
