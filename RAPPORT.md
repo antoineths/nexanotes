@@ -51,11 +51,11 @@ Cette règle détecte l'utilisation non sécurisée de `yaml.load()`. La correct
 
 #### - Pourquoi `fetch-depth: 0`? Pourquoi `--redact` ?
 
-#### `fetch-depth: 0` ?
+#### fetch-depth: 0 ?
 
 Cette option permet à Gitleaks d'analyser l'intégralité de l'historique Git.
 
-#### `--redact` ?
+#### --redact ?
 
 Cette option masque les secrets détectés dans les logs GitHub Actions afin d'éviter leur divulgation.
 
@@ -79,7 +79,7 @@ Après :
 
 - Exceptions déclarées (.trivyignore) et justification :
 
-#### `.trivyignore`
+#### .trivyignore
 
 - Contrôles Checkov en échec avant / après, suppressions justifiées :
 
