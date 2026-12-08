@@ -7,7 +7,7 @@ Dépôt GitHub : https://github.com/antoineths/nexanotes
 
 ## Jour 1 · Pipeline CI, SAST et secrets
 - Lien de la première exécution verte : https://github.com/antoineths/nexanotes/actions/runs/47848626412
-- Temps d'exécution du job : 38 sec 
+- Temps d'exécution du job : 38 secondes
 - Capture de la protection de branche : 
 
 Ici on va pouvoir retrouvé 3 captures d'écran. Elles permettent de détaillé la mise en place la Ruleset.
@@ -37,6 +37,17 @@ Fingerprint détecté :
 ```text
 794211c4a840f45bc64b4365d89f5430271c4278:app/config.py:generic-api-key:8
 ```
+### Réponse aux question
+
+- Le dossier rules/ contient deux règles maisons. Lisez-les : que cherche chacune ? 
+
+#### Règle sqli.yml
+
+Cette règle détecte les requêtes SQL construites par concaténation ou interpolation de variables utilisateur. Cette pratique peut permettre une injection SQL.
+
+#### Règle yaml-load.yml
+
+Cette règle détecte l'utilisation non sécurisée de `yaml.load()`. La correction consiste à utiliser `yaml.safe_load()`.
 
 ## Jour 2 · Dépendances, image et IaC
 - Nombre de CVE HIGH/CRITICAL avant / après (trivy fs, trivy image) :Trivy fs : 5 HIGH/0 CRITICAL. Trivy image : Python 11 HIGH/0 CRITICAL; Debian 126 HIGH/ 2 CRITICAL
