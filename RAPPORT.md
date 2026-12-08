@@ -40,7 +40,7 @@ Fingerprint détecté :
 
 - Le dossier `rules/` contient deux règles maisons. Lisez-les : que cherche chacune ? 
 
-&emsp;#### Règle sqli.yml
+#### Règle sqli.yml
 
 &emsp;Cette règle détecte les requêtes SQL construites par concaténation ou interpolation de variables utilisateur. Cette pratique peut permettre une injection SQL.
 
