@@ -19,4 +19,6 @@ spec:
           ports:
             - containerPort: 5000
           securityContext:
-            privileged: true
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
