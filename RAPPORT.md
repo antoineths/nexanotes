@@ -16,6 +16,12 @@ Dépôt GitHub : https://github.com/antoineths/nexanotes
 - Décision : Corriger
 - Justification : Clé API codée en dur détectée dans le dépôt. La valeur est désormais lue depuis une variable d'environnement.
 
+Fingerprint détecté :
+
+```text
+794211c4a840f45bc64b4365d89f5430271c4278:app/config.py:generic-api-key:8
+```
+
 ## Jour 2 · Dépendances, image et IaC
 - Nombre de CVE HIGH/CRITICAL avant / après (trivy fs, trivy image) :Trivy fs : 5 HIGH/0 CRITICAL. Trivy image : Python 11 HIGH/0 CRITICAL; Debian 126 HIGH/ 2 CRITICAL
 - Exceptions déclarées (.trivyignore) et justification :
