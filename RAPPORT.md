@@ -16,12 +16,11 @@ Dépôt GitHub : https://github.com/antoineths/nexanotes
 | sqli-string-concat | app/routes.py | Corriger | Détecte les requêtes SQL construites par concaténation de chaînes pouvant conduire à une injection SQL. |
 | unsafe-yaml-load | app/routes.py | Corriger | Détecte les utilisations dangereuses de `yaml.load()` et recommande `yaml.safe_load()`. |
 
-- Findings Gitleaks (règle, fichier, décision, justification) : | generic-api-key | app/config.py | 8 | Corriger | 794211c4a840f45bc64b4365d89f5430271c4278:app/config.py:generic-api-key:8
-- Règle : generic-api-key
-- Fichier : app/config.py
-- Ligne : 8
-- Décision : Corriger
-- Justification : Clé API codée en dur détectée dans le dépôt. La valeur est désormais lue depuis une variable d'environnement.
+- Findings Gitleaks (règle, fichier, décision, justification) : 
+
+| Règle | Fichier | Ligne | Décision | Justification |
+|--------|----------|--------|----------|---------------|
+| generic-api-key | app/config.py | 8 | Corriger | Clé API codée en dur détectée dans le dépôt. La valeur est désormais lue depuis une variable d'environnement. |
 
 Fingerprint détecté :
 
