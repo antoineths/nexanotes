@@ -141,4 +141,17 @@ Nombre de bibliothèques Python identifiées : **16**<br><br>
 Le nombre de composants est supérieur au nombre de dépendances déclarées dans `requirements.txt`. Cela s'explique par la présence : des dépendances transitives Python, des bibliothèques système Debian incluses dans l'image Docker et des exécutables et composants du système d'exploitation.<br>Le composant le plus surprenant est la présence d'un très grand nombre de bibliothèques système Debian (openssl, libc6, libc-bin, ncurses, perl, etc.) qui apparaissent dans le SBOM.
 
 - Branche piège : quel job a arrêté chaque faille ?
+
+| Type de faille | Job ayant détecté la faille |
+|---------------|----------------------------|
+| Injection SQL | sast (Semgrep) |
+| Utilisation de yaml.load() | sast (Semgrep) |
+| Secret PAPERVAULT_API_KEY | secrets (Gitleaks) |
+| Dépendances Python vulnérables | sca (Trivy filesystem) |
+| Vulnérabilités de l'image Docker | image-scan (Trivy image) |
+| Mauvaise configuration Kubernetes | image-scan / iac |
+| Mauvaise configuration Terraform | iac (Checkov) |
+| Faiblesses applicatives détectées dynamiquement | dast (OWASP ZAP) |
+| Vulnérabilités identifiées via le SBOM | sbom (Grype) |
+
 - Mini-audit : non-conformités trouvées et corrections proposées :
