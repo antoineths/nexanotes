@@ -99,12 +99,11 @@ Avant les corrections :
 
 Après les corrections : 
 
-`checkov -d infra/ --compact` : 0 vulnérabilités 
-
+`checkov -d infra/ --compact` : 0 vulnérabilités <br>
 `checkov -d k8s/ --framework kubernetes --compact` : 0 vulnérabilités
 
 <p align="center">
-  <img src="Image/Fin_du_TP_4.png" width="600">
+  <img src="Image/Fin_du_TP_4.png" width="700">
 </p>
 
 ## Jour 3 · DAST, SBOM et pipeline complet
