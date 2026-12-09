@@ -107,6 +107,29 @@ Après les corrections :
 
 ## Jour 3 · DAST, SBOM et pipeline complet
 - Alertes ZAP avant / après :
+
+Avant la correction, le scan DAST avec OWASP ZAP ne pouvait pas être exécuté correctement en raison d'un problèmes de communication entre les conteneurs Docker (résolution DNS et accès à l'application NexaNotes).
+
+Erreurs observées :
+
+```text
+Connection refused
+Temporary failure in name resolution
+```
+
+Correctifs appliqués :
+
+- correction de la configuration réseau des conteneurs Docker ;
+- correction du workflow GitHub Actions ;
+- validation du démarrage de NexaNotes avant le lancement du scan ;
+- correction des permissions nécessaires au fonctionnement du conteneur.
+
+Après correction :
+
+- le job `dast` s'exécute correctement ;
+- OWASP ZAP peut accéder à l'application ;
+- le pipeline complet est validé.
+
 - SBOM : nombre de composants, dont transitifs ; composant le plus surprenant :
 - Branche piège : quel job a arrêté chaque faille ?
 - Mini-audit : non-conformités trouvées et corrections proposées :
