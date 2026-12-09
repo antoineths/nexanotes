@@ -109,6 +109,7 @@ jobs:
         run: |
           checkov -d infra/
           checkov -d k8s/ --framework kubernetes
+
   dast:
     runs-on: ubuntu-latest
 
@@ -117,24 +118,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Create network
+        run: docker network create zap-net
+
       - name: Build image
         run: |
           docker build -t nexanotes .
 
       - name: Start NexaNotes
         run: |
-          docker run -d --name nexanotes -p 5000:5000 nexanotes
-
-          for i in $(seq 1 30); do
-            curl -fsS http://localhost:5000/health && break
-            sleep 1
-          done
+          docker run -d \
+            --network zap-net \
+            --name nexanotes \
+            nexanotes
 
       - name: ZAP Baseline Scan
         run: |
-          docker run --rm --network host -v "$PWD:/zap/wrk:rw" \
+          docker run --rm \
+            --network zap-net \
             ghcr.io/zaproxy/zaproxy:stable \
-            zap-baseline.py -t http://localhost:5000 -r zap-report.html -I
+            zap-baseline.py \
+            -t http://nexanotes:5000 \
+            -r zap-report.html \
+            -I
 
       - name: Upload report
         if: always()
