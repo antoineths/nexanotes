@@ -81,6 +81,10 @@ Après :
 
 #### .trivyignore
 
+<p align="center">
+  <img src="Image/.trivyignore.png" width="600">
+</p>
+
 - Contrôles Checkov en échec avant / après, suppressions justifiées :
 
 ## Jour 3 · DAST, SBOM et pipeline complet

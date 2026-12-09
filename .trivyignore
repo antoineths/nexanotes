@@ -1,11 +1,4 @@
-# Exception pédagogique TP DevSecOps
-# CVE-2024-34069
-# Justification : migration Flask 3 impossible immédiatement
-# Responsable : Antoine THOMAS
-# Ticket : DEVSECOPS-001
-# Expiration : 2027-01-31
-# Exceptions pédagogiques TP3
-
 CVE-2026-107494
 CVE-2026-124709
 CVE-2026-124851
+
