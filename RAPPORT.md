@@ -130,6 +130,10 @@ Après correction :
 - OWASP ZAP peut accéder à l'application ;
 - le pipeline complet est validé.
 
+<p align="center">
+  <img src="Image/Fin_du_TP_5.png" width="700">
+</p>
+
 - SBOM : nombre de composants, dont transitifs ; composant le plus surprenant :
 - Branche piège : quel job a arrêté chaque faille ?
 - Mini-audit : non-conformités trouvées et corrections proposées :
