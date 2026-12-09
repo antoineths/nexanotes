@@ -96,10 +96,16 @@ jobs:
 
   iac:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@<SHA>   # v4
-      - uses: actions/setup-python@<SHA>   # v5
-        with:
-          python-version: "3.12"
-      - run: pip install checkov
-      - run: checkov -d infra/ -d k8s/ --compact
+      - uses: actions/checkout@v4
+
+      - name: Install Checkov
+        run: |
+          python -m pip install --upgrade pip
+          pip install checkov
+
+      - name: Scan Terraform & Kubernetes
+        run: |
+          checkov -d infra/
+          checkov -d k8s/ --framework kubernetes
