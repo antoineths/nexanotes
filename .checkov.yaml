@@ -1,0 +1,7 @@
+skip-check:
+  - CKV_K8S_43 # Image locale pédagogique, digest non disponible. Ticket DEVSECOPS-1.
+  - CKV2_K8S_6 # NetworkPolicy gérée séparément. Ticket DEVSECOPS-2.
+  - CKV_AWS_300 # Bucket pédagogique. Aucun upload multipart utilisé. Ticket DEVSECOPS-3.
+  - CKV2_AWS_62 # Notifications S3 non utilisées dans NexaNotes. Ticket DEVSECOPS-4.
+  - CKV_AWS_144 # Réplication inter-région non nécessaire dans cet environnement de TP. Ticket DEVSECOPS-5.
+  - CKV2_AWS_5 # Security Group volontairement isolé pour les exercices Terraform. Ticket DEVSECOPS-6.

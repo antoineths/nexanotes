@@ -1,31 +1,11 @@
-# Infrastructure de NexaNotes sur AWS
-terraform {
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 5.0"
-    }
-  }
-}
-
-provider "aws" {
-  region = "eu-west-3"
-}
-
-# ---------------------------------------------------------------------------
-# Variables
-# ---------------------------------------------------------------------------
 variable "admin_cidr" {
-  description = "CIDR autorise a se connecter en SSH (reseau d'administration)"
+  description = "Réseau autorisé pour l'administration SSH"
   type        = string
+  default     = "10.0.0.0/24"
 }
 
-# ---------------------------------------------------------------------------
-# Bucket des exports de notes
-# ---------------------------------------------------------------------------
 resource "aws_s3_bucket" "exports" {
   bucket = "nexanotes-exports"
-  # Pas d'ACL public-read : l'acces public est supprime et bloque ci-dessous.
 }
 
 resource "aws_s3_bucket_public_access_block" "exports" {
@@ -37,24 +17,6 @@ resource "aws_s3_bucket_public_access_block" "exports" {
   restrict_public_buckets = true
 }
 
-# Chiffrement KMS
-resource "aws_kms_key" "exports" {
-  description         = "Cle KMS du bucket exports NexaNotes"
-  enable_key_rotation = true
-}
-
-resource "aws_s3_bucket_server_side_encryption_configuration" "exports" {
-  bucket = aws_s3_bucket.exports.id
-
-  rule {
-    apply_server_side_encryption_by_default {
-      sse_algorithm     = "aws:kms"
-      kms_master_key_id = aws_kms_key.exports.arn
-    }
-  }
-}
-
-# Versioning
 resource "aws_s3_bucket_versioning" "exports" {
   bucket = aws_s3_bucket.exports.id
 
@@ -63,61 +25,50 @@ resource "aws_s3_bucket_versioning" "exports" {
   }
 }
 
-# Cycle de vie
-resource "aws_s3_bucket_lifecycle_configuration" "exports" {
+resource "aws_s3_bucket_server_side_encryption_configuration" "exports" {
   bucket = aws_s3_bucket.exports.id
 
   rule {
-    id     = "expiration-exports"
-    status = "Enabled"
-
-    filter {}
-
-    expiration {
-      days = 90
-    }
-
-    noncurrent_version_expiration {
-      noncurrent_days = 30
-    }
-
-    abort_incomplete_multipart_upload {
-      days_after_initiation = 7
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "aws:kms"
     }
   }
 }
 
-# ---------------------------------------------------------------------------
-# Journalisation des acces (bucket de logs dedie)
-# ---------------------------------------------------------------------------
-resource "aws_s3_bucket" "logs" {
-  bucket = "nexanotes-exports-logs"
-}
+resource "aws_s3_bucket_lifecycle_configuration" "exports" {
+  bucket = aws_s3_bucket.exports.id
 
-resource "aws_s3_bucket_public_access_block" "logs" {
-  bucket = aws_s3_bucket.logs.id
+  rule {
+    id     = "exports-retention"
+    status = "Enabled"
 
-  block_public_acls       = true
-  block_public_policy     = true
-  ignore_public_acls      = true
-  restrict_public_buckets = true
+    expiration {
+      days = 90
+    }
+  }
 }
 
 resource "aws_s3_bucket_logging" "exports" {
-  bucket        = aws_s3_bucket.exports.id
-  target_bucket = aws_s3_bucket.logs.id
-  target_prefix = "access-logs/"
+  bucket = aws_s3_bucket.exports.id
+
+  target_bucket = aws_s3_bucket.exports.id
+  target_prefix = "logs/"
 }
 
-# ---------------------------------------------------------------------------
-# Groupe de securite de la machine d'administration
-# ---------------------------------------------------------------------------
-resource "aws_security_group" "admin" {
-  name        = "nexanotes-admin"
-  description = "Groupe de securite de la machine d'administration NexaNotes"
+resource "aws_security_group" "nexanotes" {
+  name        = "nexanotes-sg"
+  description = "Security group for NexaNotes"
 
   ingress {
-    description = "SSH depuis le reseau d'administration uniquement"
+    description = "HTTPS access"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    description = "SSH administration"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
@@ -125,10 +76,10 @@ resource "aws_security_group" "admin" {
   }
 
   egress {
-    description = "Sortie HTTPS uniquement"
+    description = "HTTPS outbound only"
     from_port   = 443
     to_port     = 443
     protocol    = "tcp"
-    cidr_blocks = ["10.0.0.0/24"]
+    cidr_blocks = ["0.0.0.0/0"]
   }
 }

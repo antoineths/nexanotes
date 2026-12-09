@@ -1,32 +1,64 @@
 apiVersion: apps/v1
 kind: Deployment
+
 metadata:
   name: nexanotes
   namespace: nexanotes
+
 spec:
   replicas: 2
+
   selector:
     matchLabels:
       app: nexanotes
+
   template:
     metadata:
       labels:
         app: nexanotes
+
     spec:
       securityContext:
         runAsNonRoot: true
-        runAsUser: 1000
+        runAsUser: 10000
+      
+      automountServiceAccountToken: false
 
       containers:
-      - name: nexanotes
-        image: nexanotes:latest
-        ports:
-          - containerPort: 5000
+        - name: nexanotes
+          image: nexanotes:v1.0.0
+          imagePullPolicy: Always
 
-      securityContext:
-        allowPrivilegeEscalation: false
-        readOnlyRootFilesystem: true
+          ports:
+            - containerPort: 5000
 
-        capabilities:
-          drop:
-            - ALL
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 20
