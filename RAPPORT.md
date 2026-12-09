@@ -135,5 +135,9 @@ Après correction :
 </p>
 
 - SBOM : nombre de composants, dont transitifs ; composant le plus surprenant :
+
+- Nombre total de composants : **2805**
+- Nombre de bibliothèques Python identifiées : **16**
+
 - Branche piège : quel job a arrêté chaque faille ?
 - Mini-audit : non-conformités trouvées et corrections proposées :
