@@ -82,7 +82,7 @@ Après :
 #### .trivyignore
 
 <p align="center">
-  <img src="Image/.trivyignore.png" width="600">
+  <img src="Image/.trivyignore.png" width="400">
 </p>
 
 - Contrôles Checkov en échec avant / après, suppressions justifiées :
