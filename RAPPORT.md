@@ -103,6 +103,10 @@ Après les corrections :
 
 `checkov -d k8s/ --framework kubernetes --compact` : 0 vulnérabilités
 
+<p align="center">
+  <img src="Image/Fin_du_TP_4.png" width="600">
+</p>
+
 ## Jour 3 · DAST, SBOM et pipeline complet
 - Alertes ZAP avant / après :
 - SBOM : nombre de composants, dont transitifs ; composant le plus surprenant :
