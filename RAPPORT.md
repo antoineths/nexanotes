@@ -17,14 +17,14 @@ Ici on va pouvoir retrouvé 3 captures d'écran. Elles permettent de détaillé 
   <img src="Image/Protection_de_la_branche_3.png" width="800">
 </p>
 
-**Findings Semgrep (règle, fichier:ligne, décision, justification)** :<br>
+<br>**Findings Semgrep (règle, fichier:ligne, décision, justification)** :<br>
 
 | Règle | Fichier | Décision | Justification |
 |--------|----------|----------|---------------|
 | sqli-string-concat | app/routes.py | Corriger | Détecte les requêtes SQL construites par concaténation de chaînes pouvant conduire à une injection SQL. |
 | unsafe-yaml-load | app/routes.py | Corriger | Détecte les utilisations dangereuses de `yaml.load()` et recommande `yaml.safe_load()`. |
 
-**Findings Gitleaks (règle, fichier, décision, justification)** : 
+<br>**Findings Gitleaks (règle, fichier, décision, justification)** : 
 
 | Règle | Fichier | Ligne | Décision | Justification |
 |--------|----------|--------|----------|---------------|
@@ -71,7 +71,7 @@ Après :
 |IMAGE|0|0|0|0|
 |Python|0|0|0|0|
 
-**Exceptions déclarées (.trivyignore) et justification :**
+<br>**Exceptions déclarées (.trivyignore) et justification :**
 
 **.trivyignore**<br>
 Certaines vulnérabilités détectées par Trivy concernaient des composants système inclus dans l'image Debian de base et non directement l'application NexaNotes.
@@ -79,7 +79,7 @@ Certaines vulnérabilités détectées par Trivy concernaient des composants sys
   <img src="Image/.trivyignore.png" width="300">
 </p>
 
-**Contrôles Checkov en échec avant / après, suppressions justifiées :**
+<br>**Contrôles Checkov en échec avant / après, suppressions justifiées :**
 
 **Avant les corrections :** <br>
 `checkov -d infra/ --compact` : 4 vulnérabilités <br>
@@ -89,7 +89,7 @@ Certaines vulnérabilités détectées par Trivy concernaient des composants sys
   <img src="Image/.checkov.png" width="600">
 </p>
 
-**près les corrections :**<br> 
+**Après les corrections :**<br> 
 `checkov -d infra/ --compact` : 0 vulnérabilités <br>
 `checkov -d k8s/ --framework kubernetes --compact` : 0 vulnérabilités
 
@@ -123,7 +123,7 @@ Après correction :<br>
   <img src="Image/Fin_du_TP_5.png" width="700">
 </p>
 
-**SBOM : nombre de composants, dont transitifs ; composant le plus surprenant** :
+<br>**SBOM : nombre de composants, dont transitifs ; composant le plus surprenant** :
 
 Nombre total de composants : **2805**<br>
 Nombre de bibliothèques Python identifiées : **16**<br><br>
