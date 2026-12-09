@@ -1,15 +1,14 @@
 # RAPPORT DevSecOps · NexaNotes
 REMETTRE LE RULESET
 
-Nom(s) : THOMAS Antoine
+**Nom(s)** : THOMAS Antoine
 
-Dépôt GitHub : https://github.com/antoineths/nexanotes
+**Dépôt GitHub** : https://github.com/antoineths/nexanotes
 
 ## Jour 1 · Pipeline CI, SAST et secrets
-- Lien de la première exécution verte : https://github.com/antoineths/nexanotes/actions/runs/47848626412
-- Temps d'exécution du job : 38 secondes
-- Capture de la protection de branche : 
-
+**Lien de la première exécution verte** : https://github.com/antoineths/nexanotes/actions/runs/47848626412<br>
+**Temps d'exécution du job** : 38 secondes<br>
+**Capture de la protection de branche** : 
 Ici on va pouvoir retrouvé 3 captures d'écran. Elles permettent de détaillé la mise en place la Ruleset.
 
 <p align="center">
@@ -18,7 +17,7 @@ Ici on va pouvoir retrouvé 3 captures d'écran. Elles permettent de détaillé 
   <img src="Image/Protection_de_la_branche_3.png" width="800">
 </p>
 
-- Findings Semgrep (règle, fichier:ligne, décision, justification) :
+**Findings Semgrep (règle, fichier:ligne, décision, justification)** :<br>
 
 | Règle | Fichier | Décision | Justification |
 |--------|----------|----------|---------------|
