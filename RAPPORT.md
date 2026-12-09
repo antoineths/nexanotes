@@ -88,7 +88,9 @@ Après :
 - Contrôles Checkov en échec avant / après, suppressions justifiées :
 
 Avant les corrections : 
+
 `checkov -d infra/ --compact` : 4 vulnérabilités 
+
 `checkov -d k8s/ --framework kubernetes --compact` : 5 vulnérabilités
 
 <p align="center">
@@ -96,7 +98,9 @@ Avant les corrections :
 </p>
 
 Après les corrections : 
+
 `checkov -d infra/ --compact` : 0 vulnérabilités 
+
 `checkov -d k8s/ --framework kubernetes --compact` : 0 vulnérabilités
 
 ## Jour 3 · DAST, SBOM et pipeline complet
