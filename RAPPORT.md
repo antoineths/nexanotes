@@ -24,7 +24,7 @@ Ici on va pouvoir retrouvé 3 captures d'écran. Elles permettent de détaillé 
 | sqli-string-concat | app/routes.py | Corriger | Détecte les requêtes SQL construites par concaténation de chaînes pouvant conduire à une injection SQL. |
 | unsafe-yaml-load | app/routes.py | Corriger | Détecte les utilisations dangereuses de `yaml.load()` et recommande `yaml.safe_load()`. |
 
-- Findings Gitleaks (règle, fichier, décision, justification) : 
+**Findings Gitleaks (règle, fichier, décision, justification)** : 
 
 | Règle | Fichier | Ligne | Décision | Justification |
 |--------|----------|--------|----------|---------------|
@@ -37,25 +37,20 @@ Fingerprint détecté :
 ```
 ### Réponse aux question
 
-#### - Le dossier `rules/` contient deux règles maisons. Lisez-les : que cherche chacune ? 
+#### Le dossier `rules/` contient deux règles maisons. Lisez-les : que cherche chacune ? 
 
-#### Règle sqli.yml
-
+**Règle sqli.yml**<br>
 Cette règle détecte les requêtes SQL construites par concaténation ou interpolation de variables utilisateur. Cette pratique peut permettre une injection SQL.
 
-#### Règle yaml-load.yml
-
+**Règle yaml-load.yml**<br>
 Cette règle détecte l'utilisation non sécurisée de `yaml.load()`. La correction consiste à utiliser `yaml.safe_load()`.
 
+#### Pourquoi `fetch-depth: 0`? Pourquoi `--redact` ?
 
-#### - Pourquoi `fetch-depth: 0`? Pourquoi `--redact` ?
-
-#### fetch-depth: 0 ?
-
+**fetch-depth: 0 ?**<br>
 Cette option permet à Gitleaks d'analyser l'intégralité de l'historique Git.
 
-#### --redact ?
-
+**--redact ?**<br>
 Cette option masque les secrets détectés dans les logs GitHub Actions afin d'éviter leur divulgation.
 
 ## Jour 2 · Dépendances, image et IaC
