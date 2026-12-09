@@ -5,4 +5,3 @@ skip-check:
   - CKV2_AWS_62 # Notifications S3 non utilisées dans NexaNotes. Ticket DEVSECOPS-4.
   - CKV_AWS_144 # Réplication inter-région non nécessaire dans cet environnement de TP. Ticket DEVSECOPS-5.
   - CKV2_AWS_5 # Security Group volontairement isolé pour les exercices Terraform. Ticket DEVSECOPS-6.
-  - CKV_AWS_19 # Chiffrement KMS non mis en œuvre dans l'environnement de TP. Ticket DEVSECOPS-7.
