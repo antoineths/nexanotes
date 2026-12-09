@@ -89,8 +89,7 @@ Après :
 
 Avant les corrections : 
 
-`checkov -d infra/ --compact` : 4 vulnérabilités 
-
+`checkov -d infra/ --compact` : 4 vulnérabilités <br>
 `checkov -d k8s/ --framework kubernetes --compact` : 5 vulnérabilités
 
 <p align="center">
