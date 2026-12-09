@@ -138,11 +138,7 @@ Après correction :
 
 Nombre total de composants : **2805**<br>
 Nombre de bibliothèques Python identifiées : **16**<br><br>
-Le nombre de composants est supérieur au nombre de dépendances déclarées dans `requirements.txt`. Cela s'explique par la présence :<br>
-- des dépendances transitives Python ;
-- des bibliothèques système Debian incluses dans l'image Docker ;
-- des exécutables et composants du système d'exploitation.<br>
-Le composant le plus surprenant est la présence d'un très grand nombre de bibliothèques système Debian (openssl, libc6, libc-bin, ncurses, perl, etc.) qui apparaissent dans le SBOM.
+Le nombre de composants est supérieur au nombre de dépendances déclarées dans `requirements.txt`. Cela s'explique par la présence : des dépendances transitives Python, des bibliothèques système Debian incluses dans l'image Docker et des exécutables et composants du système d'exploitation.<br>Le composant le plus surprenant est la présence d'un très grand nombre de bibliothèques système Debian (openssl, libc6, libc-bin, ncurses, perl, etc.) qui apparaissent dans le SBOM.
 
 - Branche piège : quel job a arrêté chaque faille ?
 - Mini-audit : non-conformités trouvées et corrections proposées :
