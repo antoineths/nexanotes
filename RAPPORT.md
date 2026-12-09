@@ -151,7 +151,7 @@ Le nombre de composants est supérieur au nombre de dépendances déclarées dan
 | Vulnérabilités de l'image Docker | image-scan (Trivy image) |
 | Mauvaise configuration Kubernetes | image-scan / iac |
 | Mauvaise configuration Terraform | iac (Checkov) |
-| Faiblesses applicatives détectées dynamiquement | dast (OWASP ZAP) |
+| Faiblesses applicatives détectées dynamiquement | dast (ZAP) |
 | Vulnérabilités identifiées via le SBOM | sbom (Grype) |
 
 - Mini-audit : non-conformités trouvées et corrections proposées :
