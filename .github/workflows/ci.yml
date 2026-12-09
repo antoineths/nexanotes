@@ -136,6 +136,7 @@ jobs:
         run: |
           docker run --rm \
             --network zap-net \
+            -v "$PWD:/zap/wrk:rw" \
             ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py \
             -t http://nexanotes:5000 \
