@@ -82,13 +82,13 @@ Après :
 #### .trivyignore
 
 <p align="center">
-  <img src="Image/.trivyignore.png" width="400">
+  <img src="Image/.trivyignore.png" width="300">
 </p>
 
 - Contrôles Checkov en échec avant / après, suppressions justifiées :
 
 <p align="center">
-  <img src="Image/.checkov.png" width="400">
+  <img src="Image/.checkov.png" width="600">
 </p>
 
 ## Jour 3 · DAST, SBOM et pipeline complet
