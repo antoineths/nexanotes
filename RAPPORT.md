@@ -87,6 +87,10 @@ Après :
 
 - Contrôles Checkov en échec avant / après, suppressions justifiées :
 
+<p align="center">
+  <img src="Image/.checkov.png" width="400">
+</p>
+
 ## Jour 3 · DAST, SBOM et pipeline complet
 - Alertes ZAP avant / après :
 - SBOM : nombre de composants, dont transitifs ; composant le plus surprenant :
