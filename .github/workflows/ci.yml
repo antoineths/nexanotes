@@ -131,7 +131,7 @@ jobs:
             --network zap-net \
             --name nexanotes \
             nexanotes
-            
+
           sleep 15
 
           docker logs nexanotes
@@ -143,7 +143,7 @@ jobs:
             -v "$PWD:/zap/wrk:rw" \
             ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py \
-            -t http://nexanotes:5000 \
+            -t http://localhost:5000 \
             -r zap-report.html \
             -I
 
