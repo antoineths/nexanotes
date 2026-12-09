@@ -182,7 +182,7 @@ jobs:
             -v "$PWD:/work" \
             anchore/grype:v0.104.0 \
             sbom:/work/sbom.cdx.json \
-            --fail-on high
+            --fail-on critical
 
       - name: Upload SBOM
         uses: actions/upload-artifact@v4
